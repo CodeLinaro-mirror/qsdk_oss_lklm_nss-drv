@@ -242,6 +242,8 @@ nss_tx_status_t nss_ipv4_tx_with_size(struct nss_ctx_instance *nss_ctx, struct n
 {
 	struct nss_cmn_msg *ncm = &nim->cm;
 
+	BUILD_BUG_ON(sizeof(*nim) > NSS_NBUF_PAYLOAD_SIZE);
+
 	/*
 	 * Sanity check the message
 	 */

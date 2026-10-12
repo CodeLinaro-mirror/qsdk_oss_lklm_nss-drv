@@ -184,6 +184,8 @@ static nss_tx_status_t nss_gre_redir_lag_us_tx_msg_with_size(struct nss_ctx_inst
 {
 	struct nss_cmn_msg *ncm = &msg->cm;
 
+	BUILD_BUG_ON(sizeof(*msg) > NSS_NBUF_PAYLOAD_SIZE);
+
 	/*
 	 * Sanity check the message. Interface should be a dynamic
 	 * interface of type NSS_DYNAMIC_INTERFACE_TYPE_GRE_REDIR_LAG_US.
