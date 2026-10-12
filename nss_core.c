@@ -3276,8 +3276,14 @@ int32_t nss_core_send_cmd(struct nss_ctx_instance *nss_ctx, void *msg, int size,
 		return NSS_TX_FAILURE_TOO_LARGE;
 	}
 
+	if (unlikely(size > buf_size)) {
+		nss_warning("%px: interface: %d type: %d message size %d exceeds buffer size %d",
+				nss_ctx, ncm->interface, ncm->type, size, buf_size);
+		return NSS_TX_FAILURE_TOO_LARGE;
+	}
+
 	if (buf_size > PAGE_SIZE) {
-		nss_warning("%px: interface: %d type: %d tx request size too large: %u",
+		nss_warning("%px: interface: %d type: %d tx request size too large: %d",
 					nss_ctx, ncm->interface, ncm->type, buf_size);
 		return NSS_TX_FAILURE_BAD_PARAM;
 	}

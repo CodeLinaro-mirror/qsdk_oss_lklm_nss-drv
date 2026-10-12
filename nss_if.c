@@ -168,6 +168,8 @@ nss_tx_status_t nss_if_tx_msg_with_size(struct nss_ctx_instance *nss_ctx, struct
 	struct nss_cmn_msg *ncm = &nim->cm;
 	struct net_device *dev;
 
+	BUILD_BUG_ON(sizeof(*nim) > NSS_NBUF_PAYLOAD_SIZE);
+
 	NSS_VERIFY_CTX_MAGIC(nss_ctx);
 
 	/*
