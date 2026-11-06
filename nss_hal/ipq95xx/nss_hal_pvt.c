@@ -681,6 +681,16 @@ static int __nss_hal_clock_configure(struct nss_ctx_instance *nss_ctx, struct pl
 		nss_info("Running default frequencies\n");
 	}
 
+	/*
+	 * The UBI clock tree is gated at this point. Enable the core clock at
+	 * its current configuration first (rate 0 skips clk_set_rate), so the
+	 * UBI32 PLL feeding the RCG is running before any rate change.
+	 * Otherwise the RCG fails to latch its new configuration.
+	 */
+	if (nss_hal_clock_set_and_enable(&nss_dev->dev, NSS_CORE_CLK, 0)) {
+		return -EFAULT;
+	}
+
 	default_freq = nss_runtime_samples.freq_scale[NSS_FREQ_HIGH_SCALE].frequency;
 	if (nss_hal_clock_set_and_enable(&nss_dev->dev, NSS_CORE_CLK, default_freq)) {
 		default_freq = nss_runtime_samples.freq_scale[NSS_FREQ_MID_SCALE].frequency;
